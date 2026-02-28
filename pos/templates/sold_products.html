@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System | Owner Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="{% static 'owner_dashboard.css' %}" rel="stylesheet">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="overlay"></label>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <label for="menu-toggle" class="menu-toggle-label">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Easy Hisab</span>
+            </div>
+            <div class="header-right">
+                <div class="current-time">
+                    <i class="far fa-clock"></i>
+                    Thursday, December 18, 2025 | 2:35 PM
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+                    <div>
+                        <div style="font-weight:600;">{{ request.user.username}}</div>
+                        <div style="font-size:13px; color:var(--text-secondary);">Owner</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-title">Overview</div>
+            <a href='{% url "owner_dashboard" %}'><div class="nav-item active"><i class="fas fa-tachometer-alt"></i>Owner Dashboard</div></a>
+           <a href='{% url "total_products" %}'> <div class="nav-item"><i class="fas fa-box"></i>All Products</div></a>
+           <div class="nav-item"><i class="fas fa-box"></i>Sold_Products</div>
+            <a href='{% url "cashier" %}'><div class="nav-item"><i class="fas fa-sign-out-alt"></i> Cashier_dashboard </div></a>
+            
+        </aside>
+                <div class="table-wrapper">
+                   <center> <h2 style='margin: 20px;'>Sold Products</h2></center>
+                   <h3>Total Sales : {{ total_sales }}</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product_Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Date</th>                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in product %} 
+                            <tr>
+
+                                <td>{{ i.product_name }}</td>
+                                <td>{{ i.quantity }}</td>
+                                <td>{{ i.total_price }}</td>
+                                <td>{{ i.created_at }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

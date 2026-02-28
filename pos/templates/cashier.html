@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System | Cashier Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link href="{% static 'Cashier.css' %}" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Hidden checkbox for menu toggle -->
+    <input type="checkbox" id="menu-toggle">
+
+    <!-- Overlay -->
+    <label for="menu-toggle" class="overlay"></label>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <label for="menu-toggle" class="menu-toggle-label">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="logo">
+                <i class="fas fa-cash-register"></i>
+                <span>Easy Hisab</span>
+            </div>
+            <div class="header-right">
+                <div class="current-time">
+                    <i class="far fa-clock"></i>
+                    Thursday, December 18, 2025 | 2:35 PM
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <div style="font-weight:600;">{{request.user.username}}</div>
+                        <div style="font-size:13px; color:var(--text-secondary);">Cashier</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-title">Menu</div>
+            <div class="nav-item active"><i class="fas fa-tachometer-alt"></i>Cashier Dashboard</div>
+            <a href='{% url "product_cashier" %}'><div class="nav-item"><i class="fas fa-shopping-cart"></i> All Products</div></a>
+            <a href='{% url "owner_signup" %}'><div class="nav-item"><i class="fas fa-boxes"></i>Owner Dashboard</div></a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 class="page-title">Cashier Dashboard</h2>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                    <div class="stat-details">
+                        <h4 style='color:red;'>Alert</h4>
+                        <div class="stat-value" style='font-size:18px'>{{ low_error }} Product are low in stock</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-details">
+                        <h4>Customers</h4>
+                        <div class="stat-value">89</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <section class="products-area">
+                <form method='post' action='{% url 'product_search' %}'>
+                    {% csrf_token %}
+                <input type="text" name='q' class="search-bar" placeholder="Search products...">
+                <input type='submit' value='Search' class='search-btn' style='display:none'>
+                </form>
+
+                <div class="products-grid">
+                    {% for i in product %}  
+                    <div class="product-item">
+                        {% if i.image %}
+                        <div class="product-img">
+                            <img src='{{ i.image.url }}'>
+                            </div>
+                        {% endif %}
+                        <div class="product-info">
+                            <div class="product-name">{{ i.name }}</div>
+                            <div class="product-price">{{ i.selling_price }}</div>
+                        </div>
+                     <form method="POST" hx-post="{% url 'cart' i.id %}" hx-target="#cart-list" hx-swap="outerHTML">
+    {% csrf_token %}
+    <button type="submit" class="add-to-cart-btn">
+        <i class="fas fa-cart-plus"></i> Add-cart
+    </button>
+</form>
+                    </div>
+                {% endfor %}
+                    
+                </div>
+            </section>
+        </main>
+
+        <!-- Desktop Cart Sidebar -->
+        <aside class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Current Order</h3>
+                
+            </div>
+
+            <div class="cart-list" id='cart-list'>
+                {% include "partial/cart_list.html" %}
+
+            <div class="checkout-actions">
+           
+            </div>
+        </aside>
+    </div>
+    <script src="https://unpkg.com/htmx.org@1.9.0"></script>
+</body>
+</html>

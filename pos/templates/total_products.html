@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System | Owner Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="{% static 'owner_dashboard.css' %}" rel="stylesheet">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="overlay"></label>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <label for="menu-toggle" class="menu-toggle-label">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Easy Hisab</span>
+            </div>
+            <div class="header-right">
+                <div class="current-time">
+                    <i class="far fa-clock"></i>
+                    Thursday, December 18, 2025 | 2:35 PM
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+                    <div>
+                        <div style="font-weight:600;">{{ request.user.username}}</div>
+                        <div style="font-size:13px; color:var(--text-secondary);">Owner</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-title">Overview</div>
+            <a href='{% url "owner_dashboard" %}'><div class="nav-item active"><i class="fas fa-tachometer-alt"></i>Owner Dashboard</div></a>
+           <div class="nav-item"><i class="fas fa-box"></i>All Products</div>
+           <a href='{% url "sold_products" %}'> <div class="nav-item"><i class="fas fa-box"></i>Sold_Products</div></a>
+            <a href='{% url "cashier" %}'><div class="nav-item"><i class="fas fa-sign-out-alt"></i> Cashier_dashboard </div></a>
+
+        </aside>
+
+
+            <!-- Products Management -->
+            <div class="products-management">
+                <div class="products-header">
+                    <div class="products-header-top">
+                        <h3 class="section-title">Products Management</h3>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <form class="search-form" action="{% url 'product_searchowner'%}" method="post">
+                                {% csrf_token %}
+                                <input type="text" name="q" class="search-input" placeholder="Search products by name...">
+                                <button type="submit" class="search-btn">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </form>
+                            <a href="{% url 'add-product' %}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add New Product
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Responsive Table Wrapper -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Purchase_Price</th>
+                                <th>Selling_price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in product %} 
+                            <tr>
+                                {% if i.image %}
+                                <td><img src="{{ i.image.url }}" alt="Burger" class="product-image-small"></td>
+                                {% else %}
+                                <td>no image</td>
+                                {% endif %}
+                                <td>{{ i.name }}</td>
+                                <td>{{ i.category }}</td>
+                                <td>{{ i.purchase_price }}</td>
+                                <td>{{ i.selling_price }}</td>
+                                <td><span class="status active">{{ i.stock }}</span></td>
+                                <td class="actions">
+                                    <a href="{% url 'update_products' i.id%}" class="btn btn-edit"><i class="fas fa-edit"></i> Edit</a>
+                                    <a href="{% url 'delete_products' i.id %}" class="btn btn-delete"><i class="fas fa-trash"></i> Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                           
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

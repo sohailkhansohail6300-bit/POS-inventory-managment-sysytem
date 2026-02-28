@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block base %}
+
+<link href="{% static 'contact.css' %}" rel="stylesheet">
+<div class="contact-section">
+
+    <div class="contact-title">
+        <h1>Contact <span>Us</span></h1>
+        <p>We are here to help you. Feel free to send us a message anytime.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <!-- Left Info -->
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p>If you have any questions or need assistance, reach out through the details below.</p>
+
+            <div class="info-box">
+                <h3>Email:</h3>
+                <p>support@easyhisab.com</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Phone:</h3>
+                <p>+92 300 1234567</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Address:</h3>
+                <p>Karachi, Pakistan</p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="contact-form">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Your Email</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Your Message</label>
+            <textarea placeholder="Type your message..."></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+    </div>
+</div>
+{% endblock base %}

@@ -1,0 +1,82 @@
+/* FORM CONTAINER */
+.container {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(102, 155, 188, 0.25);
+    border: 2px solid #c1d8f0;
+}
+
+/* HEADING */
+h2 {
+    text-align: center;
+    color: #2d8eca; /* Updated */
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* LABEL */
+label {
+    font-size: 14px;
+    color: #3a97d1; /* Updated */
+    font-weight: 600;
+}
+
+/* INPUT FIELDS */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #c1d8f0;
+    border-radius: 5px;
+    font-size: 14px;
+    background: #e1f1fd;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #669bbc;
+    outline: none;
+    box-shadow: 0 0 6px rgba(102, 155, 188, 0.35);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #669bbc; /* Updated */
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+button:hover {
+  background:#1A3E7A;
+   /* Slightly darker version */
+}
+
+/* LOGIN/REGISTER LINK */
+.link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.link a {
+    color: blue;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}

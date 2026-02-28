@@ -1,0 +1,29 @@
+ {% extends "base.html" %}
+ {% load static %}
+{% block base %}
+
+ <link href="{% static 'login.css' %}" rel="stylesheet">
+ <center>
+ <div class="box">
+    <h2>Access Your Easy Hisab Dashboard</h2>
+    <hr>
+
+    <form method='post'>
+         {% csrf_token %}
+        <p style='color:red'>{{error}}</p>
+      <label>Username</label>
+      <input type="text" name='name' placeholder="Enter username" />
+
+      <label>Password</label>
+      <input type="password" name='pass1' placeholder="Enter password" />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="bottom-text">
+      Don't have an account?
+      <a href="{% url 'signup' %}">Signup</a>
+    </div>
+  </div>
+</center>
+  {% endblock base %}

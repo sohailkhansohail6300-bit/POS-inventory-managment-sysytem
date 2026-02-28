@@ -1,0 +1,76 @@
+
+/* Form Box */
+.box{
+  width:100%;
+  max-width:350px;
+  margin-top:30px;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.10);
+  border-top:4px solid #669bbc;   /* new accent color */
+}
+
+/* Heading */
+h2{
+  text-align:center;
+  color:#2d8eca;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+/* Labels */
+label{
+  color:#2d8eca;
+  font-size:14px;
+  font-weight:500;
+}
+
+/* Input Fields */
+input{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  margin-bottom:15px;
+  border:1px solid #c1d8f0;  /* soft border */
+  border-radius:6px;
+  font-size:14px;
+  background:#f8fbff;
+  transition:0.3s;
+}
+
+input:focus{
+  border:1px solid #669bbc;
+  outline:none;
+  box-shadow:0 0 6px rgba(102,155,188,0.3);
+}
+
+/* Button */
+button{
+  width:100%;
+  padding:12px;
+  background:#669bbc;          /* new primary color */
+  border:none;
+  color:white;
+  font-size:16px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#1A3E7A;
+}
+
+/* Bottom Text (Login/Signup links) */
+.bottom-text{
+  text-align:center;
+  font-size:14px;
+  margin-top:10px;
+}
+
+.bottom-text a{
+  color:blue;
+  text-decoration:none;
+  font-weight:bold;
+}

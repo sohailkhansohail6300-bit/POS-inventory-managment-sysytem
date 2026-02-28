@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System | Owner Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="{% static 'owner_dashboard.css' %}" rel="stylesheet">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="overlay"></label>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <label for="menu-toggle" class="menu-toggle-label">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Easy Hisab</span>
+            </div>
+            <div class="header-right">
+                <div class="current-time">
+                    <i class="far fa-clock"></i>
+                    Thursday, December 18, 2025 | 2:35 PM
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+                    <div>
+                        <div style="font-weight:600;">{{ request.user.username}}</div>
+                        <div style="font-size:13px; color:var(--text-secondary);">Owner</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-title">Overview</div>
+     <div class="nav-item active"><i class="fas fa-tachometer-alt"></i>Owner Dashboard</div>
+           <a href='{% url "total_products" %}'> <div class="nav-item"><i class="fas fa-box"></i>All Products/Add product</div></a>
+           <a href='{% url "sold_products" %}'> <div class="nav-item"><i class="fas fa-box"></i>Sold_Products</div></a>
+            <a href='{% url "cashier" %}'><div class="nav-item"><i class="fas fa-sign-out-alt"></i> Cashier_dashboard </div></a>
+            
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="page-title">Owner Dashboard</h1>
+            <p class="page-subtitle">Complete business overview with performance metrics and product management</p>
+
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>Total Revenue (This Month)</h3>
+                        <div class="metric-value">$48,920</div>
+                        <div class="metric-change positive">+18.2% from last month</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon orders">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>Total Sold Products</h3>
+                        <div class="metric-value">{{ sold_products}}</div>
+                        <div class="metric-change positive">+12.5% from last month</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon customers">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3>New Customers</h3>
+                        <div class="metric-value">326</div>
+                        <div class="metric-change positive">+8.7% growth</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon profit">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                    <div class="stat-details">
+                        <h4 style='color:red;'>Alert</h4>
+                        <div class="stat-value" style='font-size:18px'>{{ low_error }} Product are low in stock</div>
+                    </div>
+                </div>
+            </div>
+
+<div class="dashboard-sections">
+    <div class="chart-card">
+        <div class="section-header">
+            <h3 class="section-title">Sales Trend (Last 30 Days)</h3>
+        </div>
+
+        <div class="chart-container">
+            {% if graph %}
+                <img src="data:image/png;base64,{{ graph }}"
+                     alt="Sales Trend Chart"
+                     class="chart-img">
+            {% else %}
+                <i class="fas fa-chart-area"></i>
+                <p>No sales data available</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+            <div class="top-products-card">
+                <div class="section-header">
+                    <h3 class="section-title">Top Selling Products (This Week)</h3>
+                </div>
+                <div class="top-products">
+                    <div class="product-rank">
+                        <div class="rank-number">1</div>
+                        <div class="product-name-rank">Classic Burger</div>
+                        <div class="sales-info">428 sold • $4,270</div>
+                    </div>
+                    <div class="product-rank">
+                        <div class="rank-number">2</div>
+                        <div class="product-name-rank">Pepperoni Pizza</div>
+                        <div class="sales-info">315 sold • $4,725</div>
+                    </div>
+                    <div class="product-rank">
+                        <div class="rank-number">3</div>
+                        <div class="product-name-rank">Latte</div>
+                        <div class="sales-info">289 sold • $1,586</div>
+                    </div>
+                    <div class="product-rank">
+                        <div class="rank-number">4</div>
+                        <div class="product-name-rank">Cheesecake</div>
+                        <div class="sales-info">192 sold • $1,728</div>
+                    </div>
+                </div>
+            </div>
+            <br>
+           
+            </div>
+        </main>
+    </div>
+</body>
+</html>

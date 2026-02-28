@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block base %}
+
+<link href="{% static 'home.css' %}" rel="stylesheet">
+<!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Easy Hisab Inventory System</h1>
+        <p>
+            A fast, smart, and automated Point-of-Sale & Inventory Management System designed to simplify sales, 
+            track stock levels in real-time, prevent shortages, and help you grow your business with confidence.
+        </p>
+        <a href="{% url 'signup' %}"><button class="btn">Get Started Now</button></a>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <h2>Easy Hisab have Powerful Features You'll Love</h2>
+        <p>Everything you need to run a modern retail business – all in one Easy Hisab.</p>
+
+        <div class="features-grid">
+            <div class="card">
+                <h3>Real-Time Inventory</h3>
+                <p>Live stock updates, low-stock alerts, automatic reordering, and detailed product tracking.</p>
+            </div>
+            <div class="card">
+                <h3>Lightning Fast Billing</h3>
+                <p>Quick checkout, barcode scanning, discounts, multiple payment methods, and receipt printing.</p>
+            </div>
+            <div class="card">
+                <h3>Smart Analytics & Reports</h3>
+                <p>Daily/weekly/monthly sales reports, profit margins, best-selling items, and growth insights.</p>
+            </div>
+            <div class="card">
+                <h3>Customer Management</h3>
+                <p>Loyalty points, purchase history, customer profiles, and targeted promotions.</p>
+            </div>
+            <div class="card">
+                <h3>Multi-Store Ready</h3>
+                <p>Manage multiple outlets from one dashboard with centralized stock and reporting.</p>
+            </div>
+            <div class="card">
+                <h3>Cloud Backup & Security</h3>
+                <p>Daily automatic backups, role-based access, and 100% data security.</p>
+            </div>
+        </div>
+    </section>
+    {% endblock base %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+{% block base %}
+
+<link href="{% static 'feature.css' %}" rel="stylesheet">
+<br>
+  <div class="title-box">
+    <h1>Easy <span>Hisab</span></h1>
+    <p>Powerful tools designed to simplify sales, track stock, and grow your business.</p>
+  </div>
+
+  <!-- FEATURES GRID -->
+   <center>
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <h3><span>01.</span> Real-Time Inventory</h3>
+      <p>
+        Automatically updates product stock levels after every sale and purchase, 
+        helping you avoid shortages and overselling.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3><span>02.</span> Fast Billing System</h3>
+      <p>
+        Smooth and quick checkout process with barcode scanning, discount options, 
+        and multi-payment methods.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3><span>03.</span> Low-Stock Alerts</h3>
+      <p>
+        Smart alerts notify you when items are running low, ensuring your shelves 
+        are always stocked.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3><span>04.</span> Smart Profit Analytics</h3>
+      <p>
+        Daily, weekly, and monthly profit tracking with visual analytics to improve 
+        decision-making.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3><span>05.</span> Secure User Roles</h3>
+      <p>
+        Admin, manager, and cashier roles with separate permissions to protect your 
+        business data.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3><span>06.</span> Multi-Store Support</h3>
+      <p>
+        Manage more than one shop with central reporting and separate product tracking.
+      </p>
+    </div>
+
+  </div>
+</center>
+
+  <!-- BENEFITS SECTION -->
+  <div class="benefits">
+    <h2>Why Choose Our POS?</h2>
+    <p>
+      Our POS Inventory System helps you save time, reduce errors, improve efficiency, and 
+      get complete control over your stock and sales. Built with business-grade security, 
+      advanced automation, and user-friendly design.
+    </p>
+  </div>
+{% endblock base %}

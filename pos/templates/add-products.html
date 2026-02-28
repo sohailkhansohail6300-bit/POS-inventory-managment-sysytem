@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block base %}
+<link href="{% static 'add-product.css' %}" rel="stylesheet">
+<br>
+
+<div class="form-container">
+    <h2>Add Product</h2>
+    <form 
+     hx-post="/add-product/" 
+     enctype="multipart/form-data"
+     method="POST"
+    >
+        {% csrf_token %}
+       <p style='color:green;'>{{error}}</p>
+        <label for="name">Product Name</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="category">Category</label>
+        <select name="category" id="category" required>
+            <option value="">Select Category</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Frozen">Frozen</option>
+            <option value="Produce">Produce</option>
+            <option value="Meat & Poultry">Meat & Poultry</option>
+            <option value="Seafood">Seafood</option>
+            <option value="Household">Household</option>
+            <option value="Personal Care">Personal Care</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Others">Others</option>
+        </select>
+
+        <label for="name">Product Discription</label>
+        <input type="text" name="name_d" id="name" required>
+
+        <label for="price">Selling Price</label>
+        <input type="number" name="price" id="price" step="0.01" required>
+
+        <label for="purchase_price">Purchase Price</label>
+        <input type="number" name="purchase_price" id="purchase_price" step="0.01" required>
+
+        <label for="stock">Stock</label>
+        <input type="number" name="stock" id="stock" required>
+
+        <label for="image">Product Image</label>
+        <input type="file" name="image" id="image">
+
+        <button type="submit">Add Product</button>
+    </form>
+
+    <div id="response"></div>
+</div>
+{% endblock base %}

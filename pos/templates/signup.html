@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block base %}
+
+ <link href="{% static 'Signup.css' %}" rel="stylesheet">
+ 
+ <center>
+<div class="container">
+<h2>Create Your Easy Hisab Account</h2>
+
+<hr>
+
+
+<form method='post'>
+    {% csrf_token %}
+    <p style='color:red'>{{error}}</p>
+<label>Username</label>
+<input type="text" name='name' placeholder="Enter username" requird/>
+
+
+<label>Email</label>
+<input type="email" name='email' placeholder="Enter email" requird/>
+
+
+<label>Password</label>
+<input type="password" name='pass1' placeholder="Enter password" requird/>
+
+<label>Confirm Password</label>
+<input type="password" name='pass2' placeholder="Enter password" requird/>
+
+
+<button type="submit">Create Account</button>
+</form>
+
+
+<div class="link">
+Already have an account? <a href="{% url 'login' %}">Login</a>
+</div>
+</div>
+</center>
+{% endblock base %}

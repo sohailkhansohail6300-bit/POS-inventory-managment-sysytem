@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Easy Hisab</title>
+
+  <!-- Google Fonts - Clean & Professional -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link href="{% static 'base.css' %}" rel="stylesheet">
+   
+<body>
+
+  <!-- HEADER -->
+  <header>
+   <div class="header-container">
+  
+  <a href="#" class="logo">Easy<span>Hisab</span></a>
+
+  <!-- Toggle Button -->
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+  <nav>
+    <ul>
+ 
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'feature' %}">Features</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li class='button'><a href="{% url 'signup' %}"><button>signup</button></a></li>
+       
+
+    </ul>
+  </nav>
+  </header>
+
+  <!-- MAIN CONTENT (just demo) -->
+{% block base %}{% endblock base %}
+
+  <!-- FOOTER -->
+  -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>POSPro</h3>
+        <p>Next-generation Point of Sale and Inventory Management System for modern businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="#">support@pospro.com</a></li>
+          <li><a href="#">+1 234 567 8900</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 POSPro - All Rights Reserved | Made with ❤️ for Retail Heroes
+    </div>
+  </footer>
+
+</body>
+</html>

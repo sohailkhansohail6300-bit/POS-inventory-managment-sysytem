@@ -1,0 +1,100 @@
+<div class="cart-list" id="cart-list">
+
+{% if cart_items %}
+{% if msg %}<p style='color:green;'>{{ msg }}</p>{% endif %}
+    {% for item in cart_items %}
+    <div class="cart-entry">
+
+        <div class="cart-entry-info">
+            <div class="cart-entry-name">{{ item.name }}</div>
+            <div class="qty-controls">
+
+                <form method="POST"
+                      hx-post="{% url 'cart' item.id %}"
+                      hx-target="#cart-list"
+                      hx-swap="outerHTML"
+                      style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="increase">
+                    <button type="submit" class="qty-btn plus">+</button>
+                </form>
+
+                <span class="qty-count">{{ item.quantity }}</span>
+
+                <form method="POST"
+                      hx-post="{% url 'cart' item.id %}"
+                      hx-target="#cart-list"
+                      hx-swap="outerHTML"
+                      style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="decrease">
+                    <button type="submit" class="qty-btn minus">−</button>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="cart-entry-price">
+            ${{ item.total_price|floatformat:2 }}
+        </div>
+
+        <!-- Remove item (HTMX) -->
+        <button
+            type="button"
+            hx-post="{% url 'cart' item.id %}"
+            hx-vals='{"action":"remove"}'
+            hx-target="#cart-list"
+            hx-swap="outerHTML"
+            hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+            <i class="fas fa-times"></i>
+        </button>
+
+    </div>
+    {% endfor %}
+
+    <!-- Cart total -->
+    <div class="cart-total">
+        <span>Total</span>
+        <strong>${{ cart_total|floatformat:2 }}</strong>
+    </div>
+
+    <!-- Save Cart form (separate) -->
+    <form method="POST" action="{% url 'save_cart' %}">
+        
+        {% csrf_token %}
+        {% for item in cart_items %}
+            <input type="hidden" name="name_{{ forloop.counter0 }}" value="{{ item.name }}">
+            <input type="hidden" name="quantity_{{ forloop.counter0 }}" value="{{ item.quantity }}">
+            <input type="hidden" name="total_price_{{ forloop.counter0 }}" value="{{ item.total_price }}">
+        {% endfor %}
+        <button 
+    type="submit" 
+    style="
+        width: 100%;
+        padding: 12px 20px;
+        background-color: #2563eb;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    "
+    onmouseover="this.style.backgroundColor='#1d4ed8'; this.style.transform='translateY(-2px)';"
+    onmouseout="this.style.backgroundColor='#2563eb'; this.style.transform='translateY(0)';"
+>
+    Save Cart
+</button>
+
+    </form>
+
+{% else %}
+<div class="empty-cart">
+    <i class="fas fa-shopping-cart"></i>
+    <p>No items in cart</p>
+</div>
+{% endif %}
+
+</div>

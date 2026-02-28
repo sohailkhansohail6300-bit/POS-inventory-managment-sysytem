@@ -1,0 +1,134 @@
+:root {
+    --primary: #2563eb;       /* Blue for main buttons and highlights */
+    --primary-dark: #1d4ed8;  /* Darker blue for hover states */
+    --accent: #2563eb;        /* Blue accent for stats, buttons */
+    --success: #22c55e;       /* Green success */
+    --danger: #ef4444;        /* Red danger */
+    --bg: #ffffff;             /* Bright white background */
+    --surface: #f3f3f3;       /* Slightly lighter surface */
+    --surface-light: #e5e5e5; /* Even lighter for cards etc */
+    --text: #000000;           /* Black text */
+    --text-secondary: #4b5563; /* Grey secondary text */
+    --border: #d1d5db;        /* Light grey borders */
+    --border-radius: 16px;
+    --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 100vh;
+    background: url('https://images.unsplash.com/photo-1556742044-3c52d6e88c62?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') 
+                center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: var(--text); /* hero text black */
+    backdrop-filter: brightness(0.8);
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text); /* heading black */
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.hero p {
+    font-size: 1.35rem;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    opacity: 0.95;
+}
+
+/* HERO BUTTON */
+.btn {
+    padding: 16px 40px;
+    background: rgb(123, 123, 250);
+    color: var(--bg);
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.btn:hover {
+    background: var(--surface-light);
+    color: var(--text);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.5);
+}
+
+/* FEATURES SECTION */
+.features {
+    padding: 100px 5%;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--surface-light) 100%);
+}
+
+.features h2 {
+    font-size: 2.8rem;
+    color: var(--text); /* heading black */
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.features p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    color: var(--text-secondary);
+}
+
+/* GRID */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* CARDS */
+.card {
+    background: var(--bg);
+    padding: 40px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);
+}
+
+.card h3 {
+    font-size: 1.6rem;
+    color: var(--text); /* heading black */
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.8rem; }
+    .hero p { font-size: 1.1rem; }
+    .features h2 { font-size: 2.2rem; }
+}
